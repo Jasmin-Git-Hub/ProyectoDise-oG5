@@ -1,43 +1,89 @@
-﻿@model ProyectoLuisRebazaNeira.ViewModels.ReprogramarCitaVM
+﻿@model ProyectoLuisRebazaNeira.ViewModels.CitaVM
 
 @{
-    ViewData["Title"] = "Reprogramar cita";
-    Layout = "_LayoutSistema";
-
-    var fechaMinima = DateTime.Today.ToString("yyyy-MM-dd");
+    ViewData["Title"] = "Solicitar una cita";
+    Layout = "_LayoutPublico";
 }
 
-<div class="container-fluid py-4">
+<div class="container py-5">
 
     <div class="row justify-content-center">
-
         <div class="col-lg-8">
 
-            <div class="mb-4">
-
-                <h2 class="fw-bold">
-                    Reprogramar cita
-                </h2>
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Solicitar una cita</h2>
 
                 <p class="text-muted">
-                    Selecciona una nueva fecha y modalidad.
-                    El sistema asignará automáticamente el primer
-                    horario y personal disponible.
+                    Complete el siguiente formulario para solicitar
+                    una atención académica.
                 </p>
-
             </div>
 
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert alert-success mb-4" role="alert">
+
+                    <h5 class="alert-heading">
+                        ¡Cita confirmada!
+                    </h5>
+
+                    <p>
+                        @TempData["Mensaje"]
+                    </p>
+
+                    <hr />
+
+                    <p class="mb-1">
+                        <strong>Código de seguimiento:</strong>
+                        @TempData["CodigoSeguimiento"]
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Fecha y hora:</strong>
+                        @TempData["FechaHoraCita"]
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Modalidad:</strong>
+                        @TempData["ModalidadCita"]
+                    </p>
+
+                </div>
+            }
+
+
             <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
 
-                <div class="card-body p-4">
+                    <form asp-action="Crear" method="post">
 
-                    <form asp-action="Reprogramar" method="post">
-
-                        <input type="hidden" asp-for="IdCita" />
-
-                        <div asp-validation-summary="All"
+                        <div asp-validation-summary="ModelOnly"
                              class="text-danger mb-3">
                         </div>
+
+
+                        <div class="mb-3">
+
+                            <label asp-for="IdTipoCita"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <select asp-for="IdTipoCita"
+                                    asp-items="Model.TiposCita"
+                                    class="form-select">
+
+                                <option value="">
+                                    Seleccione un tipo de cita
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="IdTipoCita"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
 
                         <div class="mb-3">
 
@@ -47,20 +93,15 @@
 
                             <input asp-for="FechaPreferida"
                                    type="date"
-                                   asp-format="{0:yyyy-MM-dd}"
-                                   min="@fechaMinima"
-                                   class="form-control" />
+                                   class="form-control"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")" />
 
                             <span asp-validation-for="FechaPreferida"
                                   class="text-danger small">
                             </span>
 
-                            <div class="form-text">
-                                Selecciona el día en el que deseas
-                                recibir la atención.
-                            </div>
-
                         </div>
+
 
                         <div class="mb-3">
 
@@ -69,8 +110,16 @@
                             </label>
 
                             <select asp-for="Modalidad"
-                                    asp-items="Model.Modalidades"
                                     class="form-select">
+
+                                <option value="Presencial">
+                                    Presencial
+                                </option>
+
+                                <option value="Virtual">
+                                    Virtual
+                                </option>
+
                             </select>
 
                             <span asp-validation-for="Modalidad"
@@ -79,40 +128,91 @@
 
                         </div>
 
-                        <div class="mb-4">
 
-                            <label asp-for="Observacion"
+                        <hr class="my-4" />
+
+                        <h5 class="fw-semibold mb-3">
+                            Datos de contacto
+                        </h5>
+
+
+                        <div class="mb-3">
+
+                            <label asp-for="NombreContacto"
                                    class="form-label fw-semibold">
                             </label>
 
-                            <textarea asp-for="Observacion"
-                                      class="form-control"
-                                      rows="4"
-                                      placeholder="Indique el motivo de la reprogramación (opcional)...">
-                            </textarea>
+                            <input asp-for="NombreContacto"
+                                   class="form-control"
+                                   placeholder="Ingrese sus nombres y apellidos" />
 
-                            <span asp-validation-for="Observacion"
+                            <span asp-validation-for="NombreContacto"
                                   class="text-danger small">
                             </span>
 
                         </div>
 
-                        <div class="alert alert-info">
 
-                            <strong>Importante:</strong>
+                        <div class="mb-3">
 
-                            <p class="mb-0 mt-1">
-                                La nueva hora y el personal responsable
-                                serán asignados automáticamente según
-                                la disponibilidad registrada.
-                            </p>
+                            <label asp-for="CorreoContacto"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <input asp-for="CorreoContacto"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="ejemplo@correo.com" />
+
+                            <span asp-validation-for="CorreoContacto"
+                                  class="text-danger small">
+                            </span>
 
                         </div>
 
-                        <div class="d-flex justify-content-between">
 
-                            <a asp-action="Detalle"
-                               asp-route-id="@Model.IdCita"
+                        <div class="mb-3">
+
+                            <label asp-for="TelefonoContacto"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <input asp-for="TelefonoContacto"
+                                   type="tel"
+                                   class="form-control"
+                                   placeholder="Ingrese su teléfono (opcional)" />
+
+                            <span asp-validation-for="TelefonoContacto"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label asp-for="Motivo"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <textarea asp-for="Motivo"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Describa brevemente el motivo de su cita...">
+                            </textarea>
+
+                            <span asp-validation-for="Motivo"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+
+                        <div class="d-flex flex-column flex-sm-row
+                            justify-content-between gap-2">
+
+                            <a asp-controller="Home"
+                               asp-action="Index"
                                class="btn btn-outline-secondary">
 
                                 Regresar
@@ -122,7 +222,7 @@
                             <button type="submit"
                                     class="btn btn-primary">
 
-                                Confirmar reprogramación
+                                Solicitar cita
 
                             </button>
 
@@ -131,17 +231,14 @@
                     </form>
 
                 </div>
-
             </div>
 
         </div>
-
     </div>
 
 </div>
 
+
 @section Scripts {
-
     <partial name="_ValidationScriptsPartial" />
-
 }
