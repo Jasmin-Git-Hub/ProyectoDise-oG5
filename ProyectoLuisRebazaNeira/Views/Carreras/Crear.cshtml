@@ -1,0 +1,112 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.CarreraVM
+
+@{
+    ViewData["Title"] = "Registrar carrera";
+    Layout = "_LayoutSistema";
+}
+
+<div class="usuario-formulario">
+
+    <div class="usuarios-page-header">
+
+        <div>
+            <span class="dashboard-eyebrow">
+                ADMINISTRACIÓN
+            </span>
+
+            <h1>Registrar carrera</h1>
+
+            <p>
+                Completa la información para registrar una nueva carrera profesional.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="formulario-contenedor">
+
+        <form asp-controller="Carreras"
+              asp-action="Crear"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+
+            <h3>Información de la carrera</h3>
+
+
+            <div class="form-grid">
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="NombreCarrera">
+                        Nombre de la carrera
+                    </label>
+
+                    <input asp-for="NombreCarrera"
+                           class="form-control"
+                           placeholder="Ej. Enfermería Técnica" />
+
+                    <span asp-validation-for="NombreCarrera"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="DescripcionCarrera">
+                        Descripción
+                    </label>
+
+                    <textarea asp-for="DescripcionCarrera"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Describe brevemente la carrera profesional.">
+                    </textarea>
+
+                    <span asp-validation-for="DescripcionCarrera"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="formulario-nota">
+
+                La carrera se registrará con estado activo.
+                Podrás modificar su información o cambiar su estado posteriormente.
+
+            </div>
+
+
+            <div class="form-acciones">
+
+                <button type="submit" class="btn-sistema-primary">
+                    Registrar carrera
+                </button>
+
+                <a asp-action="Index" class="btn-sistema-secondary">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

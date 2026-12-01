@@ -1,0 +1,353 @@
+﻿@{
+    ViewData["Title"] ??= "Sistema de gestión académica";
+
+    Layout = null;
+
+    var rolUsuario = User.FindFirst(
+        System.Security.Claims.ClaimTypes.Role
+    )?.Value ?? "";
+
+    var controladorActual =
+        ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+
+    var accionActual =
+        ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    var tituloPanel = rolUsuario switch
+    {
+        "Administrador" => "Panel de administración",
+        "Personal Administrativo" => "Panel del personal administrativo",
+        "Estudiante" => "Portal del estudiante",
+        "Postulante" => "Portal del postulante",
+        _ => "Sistema de gestión académica"
+    };
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Instituto Luis Rebaza Neira</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site-sistema.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="sistema-layout">
+
+        <aside class="sistema-sidebar">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="sistema-brand">
+
+                <img src="~/images/institucional/escudo.png"
+                     alt="Escudo institucional" />
+
+                <span>
+                    <small>I.E.S.T. PRIVADO</small>
+                    <strong>LUIS REBAZA NEIRA</strong>
+                    <small>CAJAMARCA</small>
+                </span>
+
+            </a>
+
+            <div class="sidebar-section-title">
+                MENÚ PRINCIPAL
+            </div>
+
+            <nav class="sistema-navigation">
+
+                @if (rolUsuario == "Administrador")
+                {
+                    <a asp-controller="Panel"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Panel" ? "active" : "")">
+
+                        <span>▦</span>
+                        Panel principal
+
+                    </a>
+
+                    <a asp-controller="Usuario"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Usuario" ? "active" : "")">
+
+                        <span>US</span>
+                        Gestión de usuarios
+
+                    </a>
+
+                    <a asp-controller="Carreras"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Carreras" ? "active" : "")">
+
+                        <span>CA</span>
+                        Gestión de carreras
+
+                    </a>
+
+                    <a asp-controller="Consultas"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Consultas" ? "active" : "")">
+
+                        <span>CO</span>
+                        Consultas académicas
+
+                    </a>
+
+                    <a asp-controller="Solicitudes"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Solicitudes" ? "active" : "")">
+
+                        <span>SO</span>
+                        Solicitudes académicas
+
+                    </a>
+
+                    <a asp-controller="Citas"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Citas" ? "active" : "")">
+
+                        <span>CI</span>
+                        Gestión de citas
+
+                    </a>
+
+                    <a asp-controller="TipoCita"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "TipoCita" ? "active" : "")">
+
+                        <span>TC</span>
+                        Tipos de cita
+
+                    </a>
+
+                    <a asp-controller="HorarioAtencion"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "HorarioAtencion" ? "active" : "")">
+
+                        <span>HO</span>
+                        Horarios de atención
+
+                    </a>
+                }
+
+
+
+                else if (rolUsuario == "Personal Administrativo")
+                {
+                    <a asp-controller="Panel"
+                       asp-action="Personal"
+                       class="sistema-nav-link @(controladorActual == "Panel" ? "active" : "")">
+
+                        <span>▦</span>
+                        Mi panel
+
+                    </a>
+
+                    <a asp-controller="Consultas"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Consultas" ? "active" : "")">
+
+                        <span>CO</span>
+                        Consultas académicas
+
+                    </a>
+
+                    <a asp-controller="Solicitudes"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Solicitudes" ? "active" : "")">
+
+                        <span>SO</span>
+                        Solicitudes académicas
+
+                    </a>
+
+                    <a asp-controller="Citas"
+                       asp-action="Index"
+                       class="sistema-nav-link @(controladorActual == "Citas" ? "active" : "")">
+
+                        <span>CI</span>
+                        Mis citas asignadas
+
+                    </a>
+                }
+
+
+                else if (rolUsuario == "Estudiante")
+                {
+                    <a asp-controller="Panel"
+                       asp-action="Estudiante"
+                       class="sistema-nav-link @(controladorActual == "Panel" ? "active" : "")">
+
+                        <span>▦</span>
+                        Mi panel
+
+                    </a>
+
+                    <a asp-controller="Solicitudes"
+                       asp-action="Crear"
+                       class="sistema-nav-link @(controladorActual == "Solicitudes" && accionActual == "Crear" ? "active" : "")">
+
+                        <span>+</span>
+                        Registrar solicitud
+
+                    </a>
+
+                    <a asp-controller="Solicitudes"
+                       asp-action="MisSolicitudes"
+                       class="sistema-nav-link @(controladorActual == "Solicitudes" && accionActual == "MisSolicitudes" ? "active" : "")">
+
+                        <span>MS</span>
+                        Mis solicitudes
+
+                    </a>
+
+                    <a asp-controller="ConsultasPublicas"
+                       asp-action="Crear"
+                       class="sistema-nav-link @(controladorActual == "ConsultasPublicas" ? "active" : "")">
+
+                        <span>CO</span>
+                        Realizar consulta
+
+                    </a>
+
+                    <a asp-controller="CitasPublicas"
+                       asp-action="Crear"
+                       class="sistema-nav-link @(controladorActual == "CitasPublicas" ? "active" : "")">
+
+                        <span>CI</span>
+                        Solicitar cita
+
+                    </a>
+                }
+
+
+                else if (rolUsuario == "Postulante")
+                {
+                    <a asp-controller="Panel"
+                       asp-action="Postulante"
+                       class="sistema-nav-link @(controladorActual == "Panel" ? "active" : "")">
+
+                        <span>▦</span>
+                        Mi panel
+
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="carreras"
+                       class="sistema-nav-link @(controladorActual == "Home" ? "active" : "")">
+
+                        <span>CA</span>
+                        Carreras disponibles
+
+                    </a>
+
+                    <a asp-controller="ConsultasPublicas"
+                       asp-action="Crear"
+                       class="sistema-nav-link @(controladorActual == "ConsultasPublicas" ? "active" : "")">
+
+                        <span>CO</span>
+                        Consultas de admisión
+
+                    </a>
+
+                    <a asp-controller="CitasPublicas"
+                       asp-action="Crear"
+                       class="sistema-nav-link @(controladorActual == "CitasPublicas" ? "active" : "")">
+
+                        <span>CI</span>
+                        Solicitar cita
+
+                    </a>
+                }
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="portal-link">
+
+                    ← Volver al portal institucional
+
+                </a>
+
+                <div class="sidebar-footer">
+                    Sistema de gestión académica
+                </div>
+
+            </div>
+
+        </aside>
+
+        <div class="sistema-main">
+
+            <header class="sistema-topbar">
+
+                <div class="topbar-title">
+
+                    <small>INSTITUTO LUIS REBAZA NEIRA</small>
+
+                    <strong>@tituloPanel</strong>
+
+                </div>
+
+                <div class="topbar-user">
+
+                    <div class="user-information">
+
+                        <strong>@User.Identity?.Name</strong>
+
+                        <span>@rolUsuario</span>
+
+                    </div>
+
+                    <form asp-controller="Login"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn-logout">
+
+                            Cerrar sesión
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </header>
+
+            <main class="sistema-content">
+
+                @RenderBody()
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

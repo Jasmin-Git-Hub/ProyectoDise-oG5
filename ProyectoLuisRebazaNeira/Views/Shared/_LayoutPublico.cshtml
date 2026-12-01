@@ -1,0 +1,321 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Instituto Luis Rebaza Neira</title>
+
+    <meta name="description"
+          content="Portal institucional del I.E.S.T. Privado Luis Rebaza Neira, Cajamarca." />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site-publico.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <header class="public-header">
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand d-flex align-items-center"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <img src="~/images/institucional/escudo.png"
+                         alt="Escudo del Instituto Luis Rebaza Neira"
+                         class="brand-logo" />
+
+                    <span class="brand-name">
+                        <small>I.E.S.T. PRIVADO</small>
+                        <strong>LUIS REBAZA NEIRA</strong>
+                        <span>CAJAMARCA</span>
+                    </span>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPublico"
+                        aria-controls="menuPublico"
+                        aria-expanded="false"
+                        aria-label="Abrir menú de navegación">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="menuPublico">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="inicio">
+
+                                Inicio
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="nosotros">
+
+                                Nosotros
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="carreras">
+
+                                Carreras
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="admision">
+
+                                Admisión
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="contacto">
+
+                                Contacto
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="ConsultasPublicas"
+                               asp-action="Crear">
+
+                                Consultar
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="CitasPublicas"
+                               asp-action="Crear">
+
+                                Solicitar cita
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Seguimiento"
+                               asp-action="Index">
+                                Seguimiento
+                            </a>
+                        </li>
+
+                        <li class="nav-item ms-lg-3">
+
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a class="nav-link nav-login"
+                                   asp-controller="Login"
+                                   asp-action="Login">
+
+                                    Mi panel
+
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="nav-link nav-login"
+                                   asp-controller="Login"
+                                   asp-action="Login">
+
+                                    Iniciar sesión
+
+                                </a>
+                            }
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main role="main">
+
+        @RenderBody()
+
+    </main>
+
+
+    <footer class="public-footer">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-6">
+
+                    <h5>Instituto Luis Rebaza Neira</h5>
+
+                    <p>
+                        Portal institucional del Instituto de Educación
+                        Superior Tecnológico Privado Luis Rebaza Neira.
+                        Cajamarca, Perú.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <h6>Explora</h6>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="nosotros">
+                        Nosotros
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="carreras">
+                        Nuestras carreras
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="admision">
+                        Admisión
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="contacto">
+                        Contacto
+                    </a>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <h6>Atención</h6>
+
+                    <a asp-controller="ConsultasPublicas"
+                       asp-action="Crear">
+                        Realizar consulta
+                    </a>
+
+                    <a asp-controller="CitasPublicas"
+                       asp-action="Crear">
+                        Solicitar cita
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Login"
+                           asp-action="Login">
+                            Mi panel
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Login"
+                           asp-action="Login">
+                            Iniciar sesión
+                        </a>
+                    }
+
+                    <a asp-controller="Seguimiento"
+                       asp-action="Index">
+                        Seguimiento de trámites
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="footer-bottom">
+
+                <span>
+                    © @DateTime.Now.Year Instituto Luis Rebaza Neira.
+                    Todos los derechos reservados.
+                </span>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   asp-fragment="inicio">
+
+                    Volver arriba ↑
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

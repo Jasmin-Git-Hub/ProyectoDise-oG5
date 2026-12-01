@@ -1,0 +1,262 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.Cita>
+
+@{
+    ViewData["Title"] = "Gestión de citas";
+    Layout = "_LayoutSistema";
+
+    var citas = Model.ToList();
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            Gestión de citas
+        </h2>
+
+        <p class="text-muted mb-0">
+            Consulta y administra las citas académicas registradas.
+        </p>
+
+    </div>
+
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Mensaje"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-1">
+                        Total de citas visibles
+                    </p>
+
+                    <h3 class="fw-bold mb-0">
+                        @citas.Count
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-1">
+                        Citas confirmadas
+                    </p>
+
+                    <h3 class="fw-bold text-success mb-0">
+                        @citas.Count(c => c.Estado == "Confirmada")
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-1">
+                        Citas atendidas
+                    </p>
+
+                    <h3 class="fw-bold text-primary mb-0">
+                        @citas.Count(c => c.Estado == "Atendida")
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-1">
+                        Citas canceladas
+                    </p>
+
+                    <h3 class="fw-bold text-secondary mb-0">
+                        @citas.Count(c => c.Estado == "Cancelada")
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            @if (citas.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Solicitante</th>
+                                <th>Tipo de cita</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Personal asignado</th>
+                                <th>Modalidad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var cita in citas)
+                            {
+                                string claseEstado = cita.Estado switch
+                                {
+                                    "Confirmada" => "bg-success",
+                                    "Atendida" => "bg-primary",
+                                    "Cancelada" => "bg-secondary",
+                                    _ => "bg-light text-dark"
+                                };
+
+                                <tr>
+
+                                    <td>
+                                        <span class="fw-semibold">
+                                            @cita.CodigoSeguimiento
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        @cita.NombreContacto
+                                    </td>
+
+
+                                    <td>
+                                        @(cita.TipoCita?.Nombre ?? "No especificado")
+                                    </td>
+
+
+                                    <td class="text-nowrap">
+                                        @cita.FechaHoraProgramada.ToString("dd/MM/yyyy")
+                                    </td>
+
+
+                                    <td class="text-nowrap">
+                                        @cita.FechaHoraProgramada.ToString("HH:mm")
+                                    </td>
+
+
+                                    <td>
+                                        @(cita.HorarioAtencion?.Usuario != null
+                                            ? cita.HorarioAtencion.Usuario.Nombres + " " +
+                                              cita.HorarioAtencion.Usuario.Apellidos
+                                            : "No asignado")
+                                    </td>
+
+
+                                    <td>
+                                        @cita.Modalidad
+                                    </td>
+
+
+                                    <td>
+                                        <span class="badge @claseEstado">
+                                            @cita.Estado
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        <a asp-action="Detalle"
+                                           asp-route-id="@cita.IdCita"
+                                           class="btn btn-sm btn-outline-primary">
+
+                                            Ver detalle
+
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <h5 class="text-muted">
+                        No hay citas registradas.
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Cuando se registren nuevas citas,
+                        aparecerán en este apartado.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

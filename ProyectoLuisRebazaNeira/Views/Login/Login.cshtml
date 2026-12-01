@@ -1,0 +1,188 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = "_LayoutLogin";
+}
+
+<section class="login-shell">
+
+    <div class="login-brand-panel">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="login-brand">
+
+            <img src="~/images/institucional/escudo.png"
+                 alt="Escudo del Instituto Luis Rebaza Neira" />
+
+            <span class="login-brand-name">
+                <small>I.E.S.T. PRIVADO</small>
+                <strong>LUIS REBAZA NEIRA</strong>
+                <span>CAJAMARCA</span>
+            </span>
+
+        </a>
+
+
+        <div class="login-welcome">
+
+            <span class="login-eyebrow">
+                PORTAL ACADÉMICO
+            </span>
+
+            <h1>
+                Bienvenido de nuevo.
+            </h1>
+
+            <p>
+                Accede a tu espacio académico y utiliza
+                los servicios disponibles según tu perfil
+                dentro de nuestra institución.
+            </p>
+
+        </div>
+
+
+        <div class="login-image-container">
+
+            <img src="~/images/institucional/estudiantes.png"
+                 alt="Imagen promocional del Instituto Luis Rebaza Neira"
+                 class="login-students" />
+
+        </div>
+
+
+        <div class="login-brand-footer">
+
+            <span></span>
+
+            Formación técnica profesional · Cajamarca
+
+        </div>
+
+    </div>
+
+
+    <div class="login-form-panel">
+
+        <div class="login-form-container">
+
+            <div class="login-mobile-brand">
+
+                <img src="~/images/institucional/escudo.png"
+                     alt="Escudo institucional" />
+
+                <strong>LUIS REBAZA NEIRA</strong>
+
+            </div>
+
+
+            <span class="form-eyebrow">
+                ACCESO AL SISTEMA
+            </span>
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="form-description">
+                Ingresa tus credenciales para acceder
+                a tu cuenta institucional.
+            </p>
+
+
+            @if (ViewData["Mensaje"] != null)
+            {
+                <div class="login-alert" role="alert">
+                    @ViewData["Mensaje"]
+                </div>
+            }
+
+
+            <form asp-controller="Login"
+                  asp-action="Login"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary">
+                </div>
+
+
+                <div class="form-group-custom">
+
+                    <label asp-for="Correo">
+                        Correo electrónico
+                    </label>
+
+                    <input asp-for="Correo"
+                           type="email"
+                           class="form-control"
+                           placeholder="ejemplo@correo.com"
+                           autocomplete="username" />
+
+                    <span asp-validation-for="Correo"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-custom">
+
+                    <label asp-for="Password">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Password"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <button type="submit" class="btn-login">
+                    Ingresar al sistema
+                </button>
+
+            </form>
+
+
+            <div class="login-help">
+
+                <p>
+                    ¿No tienes credenciales de acceso?
+                </p>
+
+                <span>
+                    Solicita información al administrador
+                    de la institución.
+                </span>
+
+            </div>
+
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="back-to-home">
+
+                ← Volver al portal institucional
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

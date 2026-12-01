@@ -61,6 +61,88 @@ builder.Services.AddAuthorization();
 
 
 var app = builder.Build();
+//Se crea el administrador inicial de manera temporal 
+
+if (app.Environment.IsDevelopment())
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var servicios = scope.ServiceProvider;
+
+        var contexto = servicios.GetRequiredService<AppDbContext>();
+
+        var passwordHasher = servicios
+            .GetRequiredService<IPasswordHasher<Usuario>>();
+
+        var configuracion = servicios
+            .GetRequiredService<IConfiguration>();
+
+        string? correoAdmin =
+            configuracion["AdministradorInicial:Correo"];
+
+        string? contrasenaInicial =
+            configuracion["AdministradorInicial:Contrasena"];
+
+        if (string.IsNullOrWhiteSpace(correoAdmin) ||
+            string.IsNullOrWhiteSpace(contrasenaInicial))
+        {
+            throw new InvalidOperationException(
+                "No se configuraron las credenciales del administrador."
+            );
+        }
+
+        bool usuarioExiste = await contexto.Usuarios
+            .AnyAsync(u => u.Correo == correoAdmin);
+
+        if (!usuarioExiste)
+        {
+
+            var rolAdministrador = await contexto.Roles
+                .FirstOrDefaultAsync(r =>
+                    r.NombreRol == "Administrador");
+
+            if (rolAdministrador == null)
+            {
+                throw new InvalidOperationException(
+                    "No existe el rol Administrador en la base de datos."
+                );
+            }
+
+            Usuario administrador = new Usuario
+            {
+                Nombres = "Administrador",
+                Apellidos = "Sistema",
+                Correo = correoAdmin,
+                PasswordHash = string.Empty,
+                Telefono = null,
+                Activo = true,
+                FechaCreacion = DateTime.Now,
+                IdRol = rolAdministrador.IdRol,
+                IdCarrera = null
+            };
+
+            administrador.PasswordHash =
+                passwordHasher.HashPassword(
+                    administrador,
+                    contrasenaInicial
+                );
+
+            contexto.Usuarios.Add(administrador);
+
+            await contexto.SaveChangesAsync();
+
+            Console.WriteLine(
+                "Administrador inicial creado correctamente."
+            );
+        }
+        else
+        {
+            Console.WriteLine(
+                "La cuenta de administrador ya existe."
+            );
+        }
+    }
+}
 
 
 if (!app.Environment.IsDevelopment())

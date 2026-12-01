@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "Panel del personal administrativo";
+    Layout = "_LayoutSistema";
+}
+
+<section class="dashboard-welcome">
+
+    <span class="dashboard-eyebrow">
+        ESPACIO DE ATENCIÓN INSTITUCIONAL
+    </span>
+
+    <h1>
+        Bienvenido, @User.Identity?.Name
+    </h1>
+
+    <p>
+        Desde este espacio podrás atender las consultas,
+        gestionar las solicitudes académicas y organizar
+        las citas asignadas a tu usuario.
+    </p>
+
+</section>
+
+<section class="account-summary">
+
+    <div>
+        <span class="summary-label">CONSULTAS PENDIENTES</span>
+        <strong>@ViewBag.ConsultasPendientes</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">SOLICITUDES POR REVISAR</span>
+        <strong>@ViewBag.SolicitudesPendientes</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">MIS CITAS DE HOY</span>
+        <strong>@ViewBag.CitasHoy</strong>
+    </div>
+
+</section>
+
+<section class="dashboard-modules">
+
+    <div class="section-heading">
+
+        <span class="dashboard-eyebrow">
+            GESTIÓN ADMINISTRATIVA
+        </span>
+
+        <h2>Mis actividades</h2>
+
+        <p>
+            Accede a los módulos necesarios para realizar
+            tus actividades de atención institucional.
+        </p>
+
+    </div>
+
+    <div class="modules-grid">
+
+        <article class="module-card">
+
+            <div class="module-icon">CO</div>
+
+            <h3>Consultas académicas</h3>
+
+            <p>
+                Revisar las consultas registradas y brindar
+                respuestas a los usuarios.
+            </p>
+
+            <a asp-controller="Consultas"
+               asp-action="Index"
+               class="btn-sistema-primary">
+                Gestionar consultas
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">SO</div>
+
+            <h3>Solicitudes académicas</h3>
+
+            <p>
+                Revisar las solicitudes presentadas por
+                los estudiantes y actualizar sus estados.
+            </p>
+
+            <a asp-controller="Solicitudes"
+               asp-action="Index"
+               class="btn-sistema-primary">
+                Gestionar solicitudes
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">CI</div>
+
+            <h3>Gestión de citas</h3>
+
+            <p>
+                Consultar las citas asignadas, reprogramarlas,
+                atenderlas y gestionar sus enlaces virtuales.
+            </p>
+
+            <a asp-controller="Citas"
+               asp-action="Index"
+               class="btn-sistema-primary">
+                Ver mis citas
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+<div class="dashboard-footer">
+    Instituto de Educación Superior Tecnológico Privado
+    Luis Rebaza Neira · Cajamarca
+</div>

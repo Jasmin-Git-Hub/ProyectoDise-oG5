@@ -1,0 +1,131 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.Consulta>
+
+@{
+    Layout = "_LayoutSistema";
+    ViewData["Title"] = "Gestión de consultas";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Gestión de consultas</h2>
+            <p class="text-muted mb-0">
+                Administra las consultas recibidas desde el portal institucional.
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+            @TempData["MensajeExito"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Consultas registradas</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <h5>No hay consultas registradas</h5>
+                    <p class="text-muted mb-0">
+                        Cuando los visitantes envíen sus consultas,
+                        aparecerán en esta sección.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Asunto</th>
+                                <th>Contacto</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var consulta in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @consulta.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <strong>@consulta.Asunto</strong>
+                                    </td>
+
+                                    <td>
+                                        @consulta.NombreContacto
+                                    </td>
+
+                                    <td>
+                                        @consulta.CorreoContacto
+                                    </td>
+
+                                    <td>
+                                        @if (consulta.Estado == "Pendiente")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pendiente
+                                            </span>
+                                        }
+                                        else if (consulta.Estado == "Respondida")
+                                        {
+                                            <span class="badge bg-success">
+                                                Respondida
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @consulta.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="text-center">
+                                        <a asp-controller="Consultas"
+                                           asp-action="Detalle"
+                                           asp-route-id="@consulta.IdConsulta"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

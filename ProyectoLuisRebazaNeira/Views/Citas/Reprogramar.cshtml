@@ -1,0 +1,147 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.ReprogramarCitaVM
+
+@{
+    ViewData["Title"] = "Reprogramar cita";
+    Layout = "_LayoutSistema";
+
+    var fechaMinima = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div class="container-fluid py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="mb-4">
+
+                <h2 class="fw-bold">
+                    Reprogramar cita
+                </h2>
+
+                <p class="text-muted">
+                    Selecciona una nueva fecha y modalidad.
+                    El sistema asignará automáticamente el primer
+                    horario y personal disponible.
+                </p>
+
+            </div>
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Reprogramar" method="post">
+
+                        <input type="hidden" asp-for="IdCita" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="FechaPreferida"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <input asp-for="FechaPreferida"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   min="@fechaMinima"
+                                   class="form-control" />
+
+                            <span asp-validation-for="FechaPreferida"
+                                  class="text-danger small">
+                            </span>
+
+                            <div class="form-text">
+                                Selecciona el día en el que deseas
+                                recibir la atención.
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Modalidad"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <select asp-for="Modalidad"
+                                    asp-items="Model.Modalidades"
+                                    class="form-select">
+                            </select>
+
+                            <span asp-validation-for="Modalidad"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label asp-for="Observacion"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <textarea asp-for="Observacion"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Indique el motivo de la reprogramación (opcional)...">
+                            </textarea>
+
+                            <span asp-validation-for="Observacion"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+                        <div class="alert alert-info">
+
+                            <strong>Importante:</strong>
+
+                            <p class="mb-0 mt-1">
+                                La nueva hora y el personal responsable
+                                serán asignados automáticamente según
+                                la disponibilidad registrada.
+                            </p>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Detalle"
+                               asp-route-id="@Model.IdCita"
+                               class="btn btn-outline-secondary">
+
+                                Regresar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Confirmar reprogramación
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

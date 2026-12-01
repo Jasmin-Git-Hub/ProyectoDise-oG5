@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Panel del estudiante";
+    Layout = "_LayoutSistema";
+}
+
+<section class="dashboard-welcome">
+
+    <span class="dashboard-eyebrow">
+        ESPACIO DEL ESTUDIANTE
+    </span>
+
+    <h1>
+        ¡Hola, @User.Identity?.Name!
+    </h1>
+
+    <p>
+        Bienvenido a tu espacio académico. Desde aquí
+        podrás registrar solicitudes, realizar consultas
+        y solicitar citas de atención institucional.
+    </p>
+
+</section>
+
+<section class="account-summary">
+
+    <div>
+        <span class="summary-label">MIS SOLICITUDES</span>
+        <strong>@ViewBag.TotalSolicitudes</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">SOLICITUDES EN SEGUIMIENTO</span>
+        <strong>@ViewBag.SolicitudesEnSeguimiento</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">MIS CITAS PRÓXIMAS</span>
+        <strong>@ViewBag.ProximasCitas</strong>
+    </div>
+
+</section>
+
+<section class="dashboard-modules">
+
+    <div class="section-heading">
+
+        <span class="dashboard-eyebrow">
+            SERVICIOS ACADÉMICOS
+        </span>
+
+        <h2>¿Qué deseas realizar?</h2>
+
+        <p>
+            Accede a los servicios académicos disponibles
+            para los estudiantes del instituto.
+        </p>
+
+    </div>
+
+    <div class="modules-grid">
+
+        <article class="module-card">
+
+            <div class="module-icon">SO</div>
+
+            <h3>Registrar solicitud</h3>
+
+            <p>
+                Presentar solicitudes relacionadas con
+                tus trámites y necesidades académicas.
+            </p>
+
+            <a asp-controller="Solicitudes"
+               asp-action="Crear"
+               class="btn-sistema-primary">
+                Crear solicitud
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">MS</div>
+
+            <h3>Mis solicitudes</h3>
+
+            <p>
+                Consultar tus solicitudes registradas
+                y revisar el estado de cada trámite.
+            </p>
+
+            <a asp-controller="Solicitudes"
+               asp-action="MisSolicitudes"
+               class="btn-sistema-primary">
+                Ver mis solicitudes
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">CO</div>
+
+            <h3>Realizar una consulta</h3>
+
+            <p>
+                Enviar preguntas o consultas al personal
+                administrativo del instituto.
+            </p>
+
+            <a asp-controller="ConsultasPublicas"
+               asp-action="Crear"
+               class="btn-sistema-primary">
+                Enviar consulta
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">CI</div>
+
+            <h3>Solicitar una cita</h3>
+
+            <p>
+                Solicitar una atención presencial o virtual
+                según los horarios disponibles.
+            </p>
+
+            <a asp-controller="CitasPublicas"
+               asp-action="Crear"
+               class="btn-sistema-primary">
+                Solicitar cita
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+<div class="dashboard-footer">
+    Instituto de Educación Superior Tecnológico Privado
+    Luis Rebaza Neira · Cajamarca
+</div>
