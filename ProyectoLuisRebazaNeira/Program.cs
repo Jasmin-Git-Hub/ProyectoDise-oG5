@@ -61,7 +61,6 @@ builder.Services.AddAuthorization();
 
 
 var app = builder.Build();
-//Se crea el administrador inicial de manera temporal 
 
 if (app.Environment.IsDevelopment())
 {
