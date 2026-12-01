@@ -3,14 +3,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
+#pragma warning disable CA1814 
 namespace ProyectoLuisRebazaNeira.Migrations
 {
-    /// <inheritdoc />
+    
     public partial class PrimeraMigracionEIntracionDeModelos : Migration
     {
-        /// <inheritdoc />
+       
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
