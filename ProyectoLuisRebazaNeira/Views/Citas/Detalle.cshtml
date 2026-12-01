@@ -1,0 +1,614 @@
+﻿@model ProyectoLuisRebazaNeira.Models.Cita
+
+@{
+    ViewData["Title"] = "Detalle de cita";
+    Layout = "_LayoutSistema";
+
+    string claseEstado = Model.Estado switch
+    {
+        "Confirmada" => "bg-success",
+        "Atendida" => "bg-primary",
+        "Cancelada" => "bg-secondary",
+        _ => "bg-light text-dark"
+    };
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Detalle de cita
+            </h2>
+
+            <p class="text-muted mb-0">
+                Consulta la información y el historial de atención.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            Regresar
+
+        </a>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-3">
+
+                <div>
+                    <p class="text-muted mb-1">
+                        Código de seguimiento
+                    </p>
+
+                    <h4 class="fw-bold mb-0">
+                        @Model.CodigoSeguimiento
+                    </h4>
+                </div>
+
+                <span class="badge @claseEstado fs-6">
+                    @Model.Estado
+                </span>
+
+            </div>
+
+            <hr />
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Tipo de cita
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.TipoCita.Nombre
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Duración
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.DuracionMinutos minutos
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Modalidad
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.Modalidad
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Fecha programada
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.FechaHoraProgramada.ToString("dd/MM/yyyy")
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Hora de inicio
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.FechaHoraProgramada.ToString("HH:mm")
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Hora de finalización
+                    </p>
+
+                    <h6 class="fw-semibold">
+                        @Model.FechaHoraFinProgramada.ToString("HH:mm")
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Datos del solicitante
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Nombres y apellidos
+                    </p>
+
+                    <h6>
+                        @Model.NombreContacto
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Correo electrónico
+                    </p>
+
+                    <h6>
+                        @Model.CorreoContacto
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Teléfono
+                    </p>
+
+                    <h6>
+                        @(string.IsNullOrWhiteSpace(Model.TelefonoContacto)
+                            ? "No registrado"
+                            : Model.TelefonoContacto)
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Tipo de usuario
+                    </p>
+
+                    <h6>
+                        @(Model.Usuario != null
+                            ? "Usuario registrado"
+                            : "Visitante")
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <p class="text-muted mb-1">
+                        Fecha de registro
+                    </p>
+
+                    <h6>
+                        @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <p class="text-muted mb-1">
+                Motivo de la cita
+            </p>
+
+            <p class="mb-0">
+                @Model.Motivo
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Personal responsable
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Nombre del trabajador
+                    </p>
+
+                    <h6>
+                        @Model.HorarioAtencion.Usuario.Nombres
+                        @Model.HorarioAtencion.Usuario.Apellidos
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Horario de atención
+                    </p>
+
+                    <h6>
+                        @Model.HorarioAtencion.HoraInicio.ToString("HH:mm")
+                        -
+                        @Model.HorarioAtencion.HoraFin.ToString("HH:mm")
+                    </h6>
+
+                </div>
+
+            </div>
+
+
+            
+            @if (Model.Modalidad == "Virtual")
+            {
+                <hr />
+
+                <p class="text-muted mb-1">
+                    Enlace de atención virtual
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(Model.EnlaceVirtual))
+                {
+                    <a href="@Model.EnlaceVirtual"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-primary btn-sm">
+
+                        <i class="bi bi-camera-video"></i>
+                        Ingresar a la reunión
+
+                    </a>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        El enlace todavía no ha sido registrado.
+                    </p>
+                }
+            }
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Historial de la cita
+            </h5>
+
+            @if (Model.HistorialCitas.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Fecha del cambio</th>
+                                <th>Estado anterior</th>
+                                <th>Estado nuevo</th>
+                                <th>Responsable</th>
+                                <th>Origen</th>
+                                <th>Observación</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var historial in Model.HistorialCitas)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @historial.FechaCambio.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @(historial.EstadoAnterior ?? "Registro inicial")
+                                    </td>
+
+                                    <td>
+                                        @historial.EstadoNuevo
+                                    </td>
+
+                                    <td>
+                                        @(historial.Usuario != null
+                                            ? historial.Usuario.Nombres + " " +
+                                              historial.Usuario.Apellidos
+                                            : historial.OrigenCambio == "Sistema"
+                                                ? "Sistema"
+                                                : "No especificado")
+                                    </td>
+
+                                    <td>
+                                        @historial.OrigenCambio
+                                    </td>
+
+                                    <td>
+                                        @(historial.Observacion ?? "Sin observaciones")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <hr />
+
+                <h6 class="fw-semibold mb-3">
+                    Cambios de programación
+                </h6>
+
+                @foreach (var historial in Model.HistorialCitas)
+                {
+                    @if (historial.FechaHoraAnterior.HasValue &&
+                         historial.FechaHoraNueva.HasValue)
+                    {
+                        <div class="border rounded p-3 mb-3">
+
+                            <p class="fw-semibold mb-2">
+                                @historial.FechaCambio.ToString("dd/MM/yyyy HH:mm")
+                            </p>
+
+                            @if (historial.FechaHoraAnterior.HasValue)
+                            {
+                                <p class="mb-1">
+                                    <strong>Fecha y hora anterior:</strong>
+
+                                    @historial.FechaHoraAnterior.Value.ToString("dd/MM/yyyy HH:mm")
+                                </p>
+                            }
+
+                            @if (historial.FechaHoraNueva.HasValue)
+                            {
+                                <p class="mb-1">
+                                    <strong>Fecha y hora nueva:</strong>
+
+                                    @historial.FechaHoraNueva.Value.ToString("dd/MM/yyyy HH:mm")
+                                </p>
+                            }
+
+                            @if (historial.ModalidadAnterior != null)
+                            {
+                                <p class="mb-1">
+                                    <strong>Modalidad anterior:</strong>
+
+                                    @historial.ModalidadAnterior
+                                </p>
+                            }
+
+                            @if (historial.ModalidadNueva != null)
+                            {
+                                <p class="mb-1">
+                                    <strong>Modalidad nueva:</strong>
+
+                                    @historial.ModalidadNueva
+                                </p>
+                            }
+
+                            @if (historial.DuracionAnterior.HasValue)
+                            {
+                                <p class="mb-1">
+                                    <strong>Duración anterior:</strong>
+
+                                    @historial.DuracionAnterior.Value minutos
+                                </p>
+                            }
+
+                            @if (historial.DuracionNueva.HasValue)
+                            {
+                                <p class="mb-1">
+                                    <strong>Duración nueva:</strong>
+
+                                    @historial.DuracionNueva.Value minutos
+                                </p>
+                            }
+
+                            @if (historial.HorarioAnterior != null)
+                            {
+                                <p class="mb-1">
+                                    <strong>Horario anterior:</strong>
+
+                                    @historial.HorarioAnterior.HoraInicio.ToString("HH:mm")
+                                    -
+                                    @historial.HorarioAnterior.HoraFin.ToString("HH:mm")
+                                </p>
+                            }
+
+                            @if (historial.HorarioNuevo != null)
+                            {
+                                <p class="mb-0">
+                                    <strong>Horario nuevo:</strong>
+
+                                    @historial.HorarioNuevo.HoraInicio.ToString("HH:mm")
+                                    -
+                                    @historial.HorarioNuevo.HoraFin.ToString("HH:mm")
+                                </p>
+                            }
+
+                        </div>
+                    }
+                }
+
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Esta cita todavía no tiene movimientos registrados.
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="d-flex gap-2 flex-wrap">
+
+        @if ((User.IsInRole("Administrador") ||
+              User.IsInRole("Personal Administrativo")) &&
+             Model.Modalidad == "Virtual" &&
+             Model.Estado == "Confirmada")
+        {
+            <a asp-action="GestionarEnlace"
+               asp-route-id="@Model.IdCita"
+               class="btn btn-info">
+
+                @(string.IsNullOrWhiteSpace(Model.EnlaceVirtual)
+                    ? "Registrar enlace virtual"
+                    : "Actualizar enlace virtual")
+
+            </a>
+        }
+
+        @if (Model.Estado == "Confirmada" &&
+             Model.FechaHoraProgramada > DateTime.Now)
+        {
+            <a asp-action="Reprogramar"
+               asp-route-id="@Model.IdCita"
+               class="btn btn-primary">
+
+                Reprogramar cita
+
+            </a>
+
+            <form asp-action="Cancelar"
+                  method="post"
+                  onsubmit="return confirm('¿Está seguro de que desea cancelar esta cita?');">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.IdCita" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    Cancelar cita
+
+                </button>
+
+            </form>
+        }
+
+
+        @if (Model.Estado == "Confirmada" &&
+             Model.FechaHoraFinProgramada <= DateTime.Now)
+        {
+            <form asp-action="MarcarAtendida"
+                  method="post"
+                  onsubmit="return confirm('¿Confirma que la atención académica fue realizada?');">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.IdCita" />
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Marcar como atendida
+
+                </button>
+
+            </form>
+        }
+
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            Regresar
+
+        </a>
+
+    </div>
+
+    
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Mensaje"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+</div>

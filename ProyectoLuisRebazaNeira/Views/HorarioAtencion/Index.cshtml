@@ -1,0 +1,206 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.HorarioAtencion>
+
+@{
+    ViewData["Title"] = "Horarios de atención";
+    Layout = "_LayoutSistema";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Horarios de atención</h2>
+
+            <p class="text-muted mb-0">
+                Administra los horarios disponibles del personal administrativo.
+            </p>
+        </div>
+
+        <a asp-action="Crear" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
+            Nuevo horario
+        </a>
+
+    </div>
+
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Mensaje"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Personal administrativo</th>
+                                <th>Día</th>
+                                <th>Hora de inicio</th>
+                                <th>Hora de finalización</th>
+                                <th>Modalidad</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var horario in Model)
+                            {
+                                string dia = horario.DiaSemana switch
+                                {
+                                    0 => "Domingo",
+                                    1 => "Lunes",
+                                    2 => "Martes",
+                                    3 => "Miércoles",
+                                    4 => "Jueves",
+                                    5 => "Viernes",
+                                    6 => "Sábado",
+                                    _ => "Desconocido"
+                                };
+
+                                <tr>
+
+                                    <td>
+                                        <div class="fw-semibold">
+                                            @horario.Usuario.Nombres
+                                            @horario.Usuario.Apellidos
+                                        </div>
+                                    </td>
+
+                                    <td>@dia</td>
+
+                                    <td>
+                                        @horario.HoraInicio.ToString("HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @horario.HoraFin.ToString("HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @horario.ModalidadDisponible
+                                    </td>
+
+                                    <td>
+
+                                        @if (horario.Activo)
+                                        {
+                                            <span class="badge bg-success">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactivo
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a asp-action="Editar"
+                                               asp-route-id="@horario.IdHorario"
+                                               class="btn btn-sm btn-outline-primary">
+
+                                                Editar
+
+                                            </a>
+
+
+                                            <form asp-action="CambiarEstado"
+                                                  method="post">
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@horario.IdHorario" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm @(horario.Activo ? "btn-outline-danger" : "btn-outline-success")">
+
+                                                    @(horario.Activo ? "Desactivar" : "Activar")
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <h5 class="text-muted">
+                        No hay horarios registrados.
+                    </h5>
+
+                    <p class="text-muted">
+                        Registra un horario para comenzar a configurar
+                        la disponibilidad del personal.
+                    </p>
+
+                    <a asp-action="Crear"
+                       class="btn btn-primary">
+
+                        Registrar horario
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

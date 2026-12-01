@@ -1,0 +1,161 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.TipoCita>
+
+@{
+    ViewData["Title"] = "Tipos de cita";
+    Layout = "~/Views/Shared/_LayoutSistema.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Gestión de tipos de cita</h2>
+            <p class="text-muted">
+                Administre los tipos de atención disponibles en el sistema.
+            </p>
+        </div>
+
+        <a asp-action="Crear" class="btn btn-primary">
+            Registrar tipo de cita
+        </a>
+    </div>
+
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Mensaje"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Tipos de cita registrados</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Duración</th>
+                            <th>Modalidades</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Any())
+                        {
+                            @foreach (var tipoCita in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @tipoCita.Nombre
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(tipoCita.Descripcion)
+                                            ? "Sin descripción"
+                                            : tipoCita.Descripcion)
+                                    </td>
+
+                                    <td>
+                                        @tipoCita.DuracionMinutos minutos
+                                    </td>
+
+                                    <td>
+                                        @if (tipoCita.PermitePresencial &&
+                                             tipoCita.PermiteVirtual)
+                                        {
+                                            <span>Presencial y virtual</span>
+                                        }
+                                        else if (tipoCita.PermitePresencial)
+                                        {
+                                            <span>Presencial</span>
+                                        }
+                                        else if (tipoCita.PermiteVirtual)
+                                        {
+                                            <span>Virtual</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (tipoCita.Activo)
+                                        {
+                                            <span class="badge bg-success">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactivo
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2">
+
+                                            <a asp-action="Editar"
+                                               asp-route-id="@tipoCita.IdTipoCita"
+                                               class="btn btn-sm btn-warning">
+                                                Editar
+                                            </a>
+
+                                            <form asp-action="CambiarEstado"
+                                                  asp-route-id="@tipoCita.IdTipoCita"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-sm @(tipoCita.Activo ? "btn-danger" : "btn-success")">
+
+                                                    @(tipoCita.Activo ? "Desactivar" : "Activar")
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No existen tipos de cita registrados.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

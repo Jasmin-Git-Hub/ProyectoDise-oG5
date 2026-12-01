@@ -1,0 +1,276 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.SeguimientoVM
+
+@{
+    ViewData["Title"] = "Seguimiento de trámites";
+    Layout = "_LayoutPublico";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Seguimiento de trámites</h2>
+                <p class="text-muted">
+                    Consulta el estado de tu consulta o cita académica
+                    ingresando tu código de seguimiento y correo electrónico.
+                </p>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+
+                    <form asp-controller="Seguimiento"
+                          asp-action="Index"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="CodigoSeguimiento"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="CodigoSeguimiento"
+                                   class="form-control"
+                                   placeholder="Ejemplo: CONS-000125 o CITA-..." />
+
+                            <span asp-validation-for="CodigoSeguimiento"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CorreoContacto"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="CorreoContacto"
+                                   class="form-control"
+                                   type="email"
+                                   placeholder="Ingrese el correo registrado" />
+
+                            <span asp-validation-for="CorreoContacto"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Consultar seguimiento
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Mensaje))
+            {
+                <div class="alert alert-warning" role="alert">
+                    @Model.Mensaje
+                </div>
+            }
+
+            @if (Model.BusquedaRealizada && Model.Consulta != null)
+            {
+                <div class="card shadow-sm border-0 mb-4">
+
+                    <div class="card-header bg-light py-3">
+                        <h5 class="mb-0 fw-bold">
+                            Resultado de tu consulta
+                        </h5>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+                            <span class="text-muted">Código:</span>
+                            <strong>CONS-@Model.Consulta.IdConsulta.ToString("D6")</strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Asunto:</span>
+                            <strong>@Model.Consulta.Asunto</strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Fecha de registro:</span>
+                            <strong>
+                                @Model.Consulta.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                            </strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Estado:</span>
+
+                            @if (Model.Consulta.Estado == "Pendiente")
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Pendiente
+                                </span>
+                            }
+                            else if (Model.Consulta.Estado == "Respondida")
+                            {
+                                <span class="badge bg-success">
+                                    Respondida
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    @Model.Consulta.Estado
+                                </span>
+                            }
+                        </div>
+
+                        <hr />
+
+                        <h6 class="fw-bold">Descripción de tu consulta</h6>
+                        <p class="text-muted">
+                            @Model.Consulta.Descripcion
+                        </p>
+
+                        <hr />
+
+                        <h6 class="fw-bold mb-3">
+                            Respuesta del instituto
+                        </h6>
+
+                        @if (Model.Consulta.RespuestaConsultas != null &&
+                             Model.Consulta.RespuestaConsultas.Any())
+                        {
+                            @foreach (var respuesta in Model.Consulta.RespuestaConsultas
+                                .OrderBy(r => r.FechaRespuesta))
+                            {
+                                <div class="border rounded p-3 mb-3">
+                                    <p class="mb-2">
+                                        @respuesta.Contenido
+                                    </p>
+
+                                    <small class="text-muted">
+                                        Respondida el:
+                                        @respuesta.FechaRespuesta.ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="alert alert-info mb-0">
+                                Tu consulta todavía se encuentra pendiente
+                                de respuesta por parte del personal del instituto.
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+
+            @if (Model.BusquedaRealizada && Model.Cita != null)
+            {
+                <div class="card shadow-sm border-0 mb-4">
+
+                    <div class="card-header bg-light py-3">
+                        <h5 class="mb-0 fw-bold">
+                            Resultado de tu cita
+                        </h5>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+                            <span class="text-muted">Código:</span>
+                            <strong>@Model.Cita.CodigoSeguimiento</strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Tipo de cita:</span>
+                            <strong>@Model.Cita.TipoCita.Nombre</strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Fecha:</span>
+                            <strong>
+                                @Model.Cita.FechaHoraProgramada.ToString("dd/MM/yyyy")
+                            </strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Horario:</span>
+                            <strong>
+                                @Model.Cita.FechaHoraProgramada.ToString("HH:mm")
+                                -
+                                @Model.Cita.FechaHoraFinProgramada.ToString("HH:mm")
+                            </strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Modalidad:</span>
+                            <strong>@Model.Cita.Modalidad</strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-muted">Estado:</span>
+
+                            @if (Model.Cita.Estado == "Confirmada")
+                            {
+                                <span class="badge bg-success">
+                                    Confirmada
+                                </span>
+                            }
+                            else if (Model.Cita.Estado == "Atendida")
+                            {
+                                <span class="badge bg-primary">
+                                    Atendida
+                                </span>
+                            }
+                            else if (Model.Cita.Estado == "Cancelada")
+                            {
+                                <span class="badge bg-danger">
+                                    Cancelada
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    @Model.Cita.Estado
+                                </span>
+                            }
+                        </div>
+
+                        @if (Model.Cita.Modalidad == "Virtual" &&
+                             !string.IsNullOrWhiteSpace(Model.Cita.EnlaceVirtual))
+                        {
+                            <hr />
+
+                            <h6 class="fw-bold">Enlace de atención virtual</h6>
+
+                            <a href="@Model.Cita.EnlaceVirtual"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary">
+                                Acceder a la reunión
+                            </a>
+                        }
+                        else if (Model.Cita.Modalidad == "Virtual" &&
+                                 Model.Cita.Estado == "Confirmada")
+                        {
+                            <div class="alert alert-info mt-3 mb-0">
+                                El enlace de atención virtual todavía no ha sido
+                                registrado por el personal del instituto.
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

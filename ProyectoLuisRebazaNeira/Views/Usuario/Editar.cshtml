@@ -1,0 +1,187 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.UsuarioEditarVM
+
+@{
+    ViewData["Title"] = "Editar usuario";
+    Layout = "_LayoutSistema";
+}
+
+<div class="usuario-formulario">
+
+    <div class="usuarios-page-header">
+
+        <div>
+            <span class="dashboard-eyebrow">
+                ADMINISTRACIÓN
+            </span>
+
+            <h1>Editar usuario</h1>
+
+            <p>
+                Modifica la información de la cuenta institucional.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="formulario-contenedor">
+
+        <form asp-controller="Usuario"
+              asp-action="Editar"
+              method="post">
+
+            <input asp-for="IdUsuario" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+
+            <h3>Información personal</h3>
+
+
+            <div class="form-grid">
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="Nombres">Nombres</label>
+
+                    <input asp-for="Nombres"
+                           class="form-control"
+                           placeholder="Ingrese los nombres" />
+
+                    <span asp-validation-for="Nombres"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="Apellidos">Apellidos</label>
+
+                    <input asp-for="Apellidos"
+                           class="form-control"
+                           placeholder="Ingrese los apellidos" />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="Correo">Correo electrónico</label>
+
+                    <input asp-for="Correo"
+                           type="email"
+                           class="form-control"
+                           placeholder="ejemplo@correo.com" />
+
+                    <span asp-validation-for="Correo"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="Telefono">Teléfono</label>
+
+                    <input asp-for="Telefono"
+                           type="tel"
+                           class="form-control"
+                           placeholder="Ingrese el teléfono" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <hr />
+
+
+            <h3>Acceso institucional</h3>
+
+
+            <div class="form-grid">
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="IdRol">Rol del usuario</label>
+
+                    <select asp-for="IdRol"
+                            asp-items="ViewBag.Roles"
+                            class="form-select">
+
+                        <option value="">Seleccione un rol</option>
+
+                    </select>
+
+                    <span asp-validation-for="IdRol"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group-sistema">
+
+                    <label asp-for="IdCarrera">Carrera</label>
+
+                    <select asp-for="IdCarrera"
+                            asp-items="ViewBag.Carreras"
+                            class="form-select">
+
+                        <option value="">Sin carrera asignada</option>
+
+                    </select>
+
+                    <span asp-validation-for="IdCarrera"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="formulario-nota">
+                La edición de esta sección no modifica la contraseña
+                ni la fecha de creación de la cuenta.
+            </div>
+
+
+            <div class="form-acciones">
+
+                <button type="submit" class="btn-sistema-primary">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="btn-sistema-secondary">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
+-

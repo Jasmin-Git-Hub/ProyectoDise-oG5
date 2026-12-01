@@ -27,6 +27,35 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="d-flex align-items-center">
+
+                            <span class="me-3">
+                                @User.Identity.Name
+                            </span>
+
+                            <span class="badge bg-primary me-3">
+                                @User.FindFirst(
+                                    System.Security.Claims.ClaimTypes.Role
+                                )?.Value
+                            </span>
+
+                            <form asp-controller="Login"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+                                    Cerrar sesión
+                                </button>
+
+                            </form>
+
+                        </div>
+                    }
+
                 </div>
             </div>
         </nav>

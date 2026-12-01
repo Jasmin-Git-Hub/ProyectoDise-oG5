@@ -1,0 +1,165 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.ConsultaVM
+
+@{
+    ViewData["Title"] = "Enviar una consulta";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-3">
+                        Enviar una consulta
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Completa el siguiente formulario y nuestro
+                        personal se pondrá en contacto contigo.
+                    </p>
+
+                    @if (TempData["MensajeExito"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+
+                            <h5 class="alert-heading">
+                                ¡Consulta registrada correctamente!
+                            </h5>
+
+                            <p>
+                                @TempData["MensajeExito"]
+                            </p>
+
+                            <hr />
+
+                            <p class="mb-1">
+                                <strong>Código de seguimiento:</strong>
+                            </p>
+
+                            <h4 class="fw-bold">
+                                @TempData["CodigoSeguimiento"]
+                            </h4>
+
+                            <p class="mb-0">
+                                Guarda este código y recuerda el correo electrónico
+                                que registraste. Los necesitarás para consultar
+                                el estado de tu solicitud y las respuestas recibidas.
+                            </p>
+
+                        </div>
+                    }
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <form asp-controller="ConsultasPublicas"
+                          asp-action="Crear"
+                          method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Asunto"
+                                   class="form-label">
+                                Asunto
+                            </label>
+
+                            <input asp-for="Asunto"
+                                   class="form-control"
+                                   maxlength="150"
+                                   required />
+
+                            <span asp-validation-for="Asunto"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Descripcion"
+                                   class="form-label">
+                                Descripción de la consulta
+                            </label>
+
+                            <textarea asp-for="Descripcion"
+                                      class="form-control"
+                                      rows="5"
+                                      maxlength="1000"
+                                      required>
+                            </textarea>
+
+                            <span asp-validation-for="Descripcion"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NombreContacto"
+                                   class="form-label">
+                                Nombres y apellidos
+                            </label>
+
+                            <input asp-for="NombreContacto"
+                                   class="form-control"
+                                   maxlength="100"
+                                   required />
+
+                            <span asp-validation-for="NombreContacto"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CorreoContacto"
+                                   class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <input asp-for="CorreoContacto"
+                                   type="email"
+                                   class="form-control"
+                                   maxlength="150"
+                                   required />
+
+                            <span asp-validation-for="CorreoContacto"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="TelefonoContacto"
+                                   class="form-label">
+                                Número de teléfono (opcional)
+                            </label>
+
+                            <input asp-for="TelefonoContacto"
+                                   type="tel"
+                                   class="form-control"
+                                   maxlength="20" />
+
+                            <span asp-validation-for="TelefonoContacto"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Enviar consulta
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,186 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de usuarios";
+    Layout = "_LayoutSistema";
+    var idUsuarioActual = User.FindFirst(
+        System.Security.Claims.ClaimTypes.NameIdentifier
+    )?.Value;
+}
+
+<div class="usuarios-page">
+
+    <div class="usuarios-page-header">
+
+        <div>
+            <span class="dashboard-eyebrow">
+                ADMINISTRACIÓN
+            </span>
+
+            <h1>Gestión de usuarios</h1>
+
+            <p>
+                Consulta y administra las cuentas
+                de los usuarios de la institución.
+            </p>
+        </div>
+
+        <a asp-action="Crear" class="btn-sistema-primary">
+            + Nuevo usuario
+        </a>
+
+    </div>
+
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje-exito">
+            @TempData["Mensaje"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="mensaje-error">
+            @TempData["Error"]
+        </div>
+    }
+
+
+    @if (!Model.Any())
+    {
+        <div class="usuarios-vacio">
+
+            <h3>No hay usuarios registrados</h3>
+
+            <p>
+                Todavía no existen cuentas adicionales
+                en el sistema.
+            </p>
+
+            <a asp-action="Crear" class="btn-sistema-primary">
+                Registrar primer usuario
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="usuarios-tabla-contenedor">
+
+            <table class="usuarios-tabla">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Correo electrónico</th>
+                        <th>Teléfono</th>
+                        <th>Rol</th>
+                        <th>Carrera</th>
+                        <th>Estado</th>
+                        <th>Fecha de registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var usuario in Model)
+                    {
+                        <tr>
+
+                            <td>@usuario.IdUsuario</td>
+
+                            <td>
+                                <strong>
+                                    @usuario.Nombres @usuario.Apellidos
+                                </strong>
+                            </td>
+
+                            <td>@usuario.Correo</td>
+
+                            <td>
+                                @(usuario.Telefono ?? "No registrado")
+                            </td>
+
+                            <td>
+                                @usuario.Rol.NombreRol
+                            </td>
+
+                            <td>
+                                @(usuario.Carrera?.NombreCarrera
+                                    ?? "No asignada")
+                            </td>
+
+                            <td>
+                                @if (usuario.Activo)
+                                {
+                                    <span class="estado-usuario estado-activo">
+                                        Activo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="estado-usuario estado-inactivo">
+                                        Inactivo
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @usuario.FechaCreacion.ToString("dd/MM/yyyy")
+                            </td>
+                            <td>
+
+                                <div class="acciones-usuario">
+
+                                    <a asp-action="Editar"
+                                       asp-route-id="@usuario.IdUsuario"
+                                       class="btn-editar-usuario">
+
+                                        Editar
+
+                                    </a>
+
+                                    @if (usuario.IdUsuario.ToString() == idUsuarioActual)
+                                    {
+                                        <span class="estado-cuenta-actual">
+                                            Cuenta actual
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="CambiarEstado"
+                                              method="post"
+                                              class="form-estado-usuario">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@usuario.IdUsuario" />
+
+                                            <button type="submit"
+                                                    class="btn-estado-usuario @(usuario.Activo ? "btn-desactivar" : "btn-activar")"
+                                                    onclick="return confirm('¿Está seguro de cambiar el estado de esta cuenta?');">
+
+                                                @(usuario.Activo ? "Desactivar" : "Activar")
+
+                                            </button>
+
+                                        </form>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,199 @@
+﻿@model ProyectoLuisRebazaNeira.Models.Carrera
+
+@{
+    ViewData["Title"] = Model.NombreCarrera;
+    Layout = "_LayoutPublico";
+
+    var nombreCarrera = Model.NombreCarrera.ToLower();
+
+    bool esEnfermeria = nombreCarrera.Contains("enfermer");
+    bool esFarmacia = nombreCarrera.Contains("farmacia");
+
+    List<string> modulos;
+
+    if (esEnfermeria)
+    {
+        modulos = new List<string>
+        {
+            "Fundamentos de enfermería y bioseguridad",
+            "Anatomía y fisiología humana",
+            "Atención integral de salud",
+            "Primeros auxilios",
+            "Salud comunitaria",
+            "Procedimientos básicos de enfermería"
+        };
+    }
+    else if (esFarmacia)
+    {
+        modulos = new List<string>
+        {
+            "Fundamentos de farmacia",
+            "Química aplicada",
+            "Dispensación de productos farmacéuticos",
+            "Atención farmacéutica",
+            "Almacenamiento de productos farmacéuticos",
+            "Control de productos sanitarios"
+        };
+    }
+    else
+    {
+        modulos = new List<string>
+        {
+            "Introducción a la carrera",
+            "Fundamentos de formación técnica",
+            "Desarrollo de competencias profesionales",
+            "Herramientas y procedimientos de la especialidad",
+            "Prácticas formativas"
+        };
+    }
+}
+
+<section class="career-detail-hero">
+
+    <div class="container">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="carreras"
+           class="career-back-link">
+
+            ← Volver a las carreras
+
+        </a>
+
+        <span class="section-label">
+            NUESTRA OFERTA EDUCATIVA
+        </span>
+
+        <h1>
+            @Model.NombreCarrera
+        </h1>
+
+        <p>
+            @Model.DescripcionCarrera
+        </p>
+
+        <div class="career-detail-buttons">
+
+            <a asp-controller="ConsultasPublicas"
+               asp-action="Crear"
+               class="btn-gold">
+
+                Solicitar información
+
+            </a>
+
+            <a asp-controller="CitasPublicas"
+               asp-action="Crear"
+               class="btn-outline-gold">
+
+                Solicitar una cita
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="career-plan-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                FORMACIÓN ACADÉMICA
+            </span>
+
+            <h2>
+                Plan de estudios
+            </h2>
+
+            <p>
+                Conoce algunos de los contenidos formativos
+                relacionados con esta carrera.
+            </p>
+
+        </div>
+
+
+        <div class="career-plan-notice">
+
+            <strong>Información demostrativa</strong>
+
+            <p>
+                Los módulos presentados a continuación son
+                referenciales y se utilizan únicamente como
+                ejemplo de organización del plan de estudios.
+                No constituyen la malla curricular oficial
+                del instituto.
+            </p>
+
+        </div>
+
+
+        <div class="career-modules-card">
+
+            <div class="career-modules-heading">
+
+                <span class="section-label">
+                    CONTENIDO CURRICULAR
+                </span>
+
+                <h3>
+                    Módulos de formación
+                </h3>
+
+            </div>
+
+
+            <div class="career-modules-list">
+
+                @for (int i = 0; i < modulos.Count; i++)
+                {
+                    <div class="career-module-item">
+
+                        <span class="career-module-number">
+                            @((i + 1).ToString("D2"))
+                        </span>
+
+                        <span class="career-module-name">
+                            @modulos[i]
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+        <div class="career-detail-contact">
+
+            <h3>
+                ¿Te interesa esta carrera?
+            </h3>
+
+            <p>
+                Comunícate con nuestra institución para
+                recibir orientación e información sobre
+                el proceso de admisión.
+            </p>
+
+            <a asp-controller="ConsultasPublicas"
+               asp-action="Crear"
+               class="btn-gold">
+
+                Consultar información
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

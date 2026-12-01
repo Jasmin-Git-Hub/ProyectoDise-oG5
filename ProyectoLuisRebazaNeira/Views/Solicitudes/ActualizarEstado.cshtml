@@ -1,0 +1,89 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.ActualizarEstadoSolicitudVM
+
+@{
+    Layout = "_LayoutSistema";
+    ViewData["Title"] = "Actualizar estado de solicitud";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2>Actualizar estado de solicitud</h2>
+        <p class="text-muted">
+            Modifique el estado de la solicitud académica y registre
+            una observación si es necesario.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Estado actual</label>
+                <div>
+                    <span class="badge bg-secondary">
+                        @ViewBag.EstadoActual
+                    </span>
+                </div>
+            </div>
+
+            <form asp-action="ActualizarEstado" method="post">
+
+                <input type="hidden" asp-for="IdSolicitud" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EstadoNuevo"
+                           class="form-label"></label>
+
+                    <select asp-for="EstadoNuevo"
+                            asp-items="ViewBag.EstadosSolicitud"
+                            class="form-select">
+                        <option value="">Seleccione un estado</option>
+                    </select>
+
+                    <span asp-validation-for="EstadoNuevo"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Observacion"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Observacion"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Ingrese una observación (opcional)...">
+                    </textarea>
+
+                    <span asp-validation-for="Observacion"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Detalle"
+                       asp-route-id="@Model.IdSolicitud"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

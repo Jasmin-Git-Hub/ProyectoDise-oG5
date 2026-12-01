@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "Panel del postulante";
+    Layout = "_LayoutSistema";
+}
+
+<section class="dashboard-welcome">
+
+    <span class="dashboard-eyebrow">
+        ESPACIO DEL POSTULANTE
+    </span>
+
+    <h1>
+        ¡Bienvenido, @User.Identity?.Name!
+    </h1>
+
+    <p>
+        Te damos la bienvenida al portal de admisión.
+        Desde aquí podrás conocer nuestra oferta académica,
+        realizar consultas y solicitar una cita de atención.
+    </p>
+
+</section>
+
+<section class="account-summary">
+
+    <div>
+        <span class="summary-label">CARRERAS DISPONIBLES</span>
+        <strong>@ViewBag.CarrerasActivas</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">MIS CONSULTAS</span>
+        <strong>@ViewBag.TotalConsultas</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">MIS CONSULTAS PENDIENTES</span>
+        <strong>@ViewBag.ConsultasPendientes</strong>
+    </div>
+
+</section>
+
+<section class="dashboard-modules">
+
+    <div class="section-heading">
+
+        <span class="dashboard-eyebrow">
+            SERVICIOS DE ADMISIÓN
+        </span>
+
+        <h2>Conoce y consulta nuestros servicios</h2>
+
+        <p>
+            Encuentra información sobre nuestra institución
+            y recibe orientación durante tu proceso de admisión.
+        </p>
+
+    </div>
+
+    <div class="modules-grid">
+
+        <article class="module-card">
+
+            <div class="module-icon">CA</div>
+
+            <h3>Carreras profesionales</h3>
+
+            <p>
+                Conoce la información institucional y
+                nuestra oferta académica.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn-sistema-primary">
+                Conocer carreras
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">CO</div>
+
+            <h3>Consultas de admisión</h3>
+
+            <p>
+                Realiza preguntas sobre los procesos de
+                admisión y recibe orientación institucional.
+            </p>
+
+            <a asp-controller="ConsultasPublicas"
+               asp-action="Crear"
+               class="btn-sistema-primary">
+                Enviar consulta
+            </a>
+
+        </article>
+
+        <article class="module-card">
+
+            <div class="module-icon">CI</div>
+
+            <h3>Solicitar una cita</h3>
+
+            <p>
+                Programa una atención presencial o virtual
+                para resolver tus dudas.
+            </p>
+
+            <a asp-controller="CitasPublicas"
+               asp-action="Crear"
+               class="btn-sistema-primary">
+                Solicitar cita
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+<div class="dashboard-footer">
+    Instituto de Educación Superior Tecnológico Privado
+    Luis Rebaza Neira · Cajamarca
+</div>

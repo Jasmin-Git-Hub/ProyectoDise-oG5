@@ -1,0 +1,246 @@
+﻿@{
+    ViewData["Title"] = "Panel de administración";
+    Layout = "_LayoutSistema";
+}
+
+<section class="dashboard-welcome">
+
+    <span class="dashboard-eyebrow">
+        ESPACIO DE GESTIÓN INSTITUCIONAL
+    </span>
+
+    <h1>
+        Bienvenido, @User.Identity?.Name
+    </h1>
+
+    <p>
+        Desde este espacio podrás administrar y supervisar
+        los diferentes procesos académicos y administrativos
+        del Instituto Luis Rebaza Neira.
+    </p>
+
+</section>
+
+
+<section class="account-summary">
+
+    <div>
+        <span class="summary-label">USUARIO ACTUAL</span>
+        <strong>@User.Identity?.Name</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">ROL ASIGNADO</span>
+        <strong>Administrador</strong>
+    </div>
+
+    <div>
+        <span class="summary-label">ESTADO DE SESIÓN</span>
+        <strong class="session-active">
+            Sesión activa
+        </strong>
+    </div>
+
+</section>
+
+
+<section class="dashboard-modules">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="dashboard-eyebrow">
+                ADMINISTRACIÓN
+            </span>
+
+            <h2>Módulos del sistema</h2>
+
+            <p>
+                Selecciona un módulo para gestionar
+                la información y los servicios institucionales.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="modules-grid">
+
+        <a asp-controller="Usuario"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">US</div>
+
+            <h3>Gestión de usuarios</h3>
+
+            <p>
+                Administrar las cuentas, los datos
+                personales y los roles de los usuarios.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Carreras"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">CA</div>
+
+            <h3>Gestión de carreras</h3>
+
+            <p>
+                Administrar la información de las
+                carreras profesionales del instituto.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Consultas"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">CO</div>
+
+            <h3>Consultas académicas</h3>
+
+            <p>
+                Consultar, revisar y responder las preguntas
+                realizadas por los usuarios.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Solicitudes"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">SO</div>
+
+            <h3>Solicitudes académicas</h3>
+
+            <p>
+                Revisar las solicitudes presentadas
+                y gestionar su estado y seguimiento.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Citas"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">CI</div>
+
+            <h3>Gestión de citas</h3>
+
+            <p>
+                Consultar las citas programadas,
+                revisar sus detalles y gestionar su atención.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="TipoCita"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">TC</div>
+
+            <h3>Tipos de cita</h3>
+
+            <p>
+                Configurar los tipos de atención,
+                sus modalidades y duración.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+
+        <a asp-controller="HorarioAtencion"
+           asp-action="Index"
+           class="module-card">
+
+            <div class="module-icon">HO</div>
+
+            <h3>Horarios de atención</h3>
+
+            <p>
+                Administrar los horarios disponibles
+                del personal administrativo.
+            </p>
+
+            <span class="module-status module-status-disponible">
+                Disponible
+            </span>
+
+            <span class="module-link-text">
+                Ingresar al módulo →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<div class="dashboard-footer">
+
+    Instituto de Educación Superior Tecnológico Privado
+    Luis Rebaza Neira · Cajamarca
+
+</div>

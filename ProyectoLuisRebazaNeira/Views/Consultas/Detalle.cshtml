@@ -1,0 +1,171 @@
+﻿@model ProyectoLuisRebazaNeira.Models.Consulta
+
+@{
+    Layout = "_LayoutSistema";
+    ViewData["Title"] = "Detalle de consulta";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <a asp-controller="Consultas"
+           asp-action="Index"
+           class="btn btn-outline-secondary btn-sm">
+            Volver al listado
+        </a>
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["MensajeExito"]
+        </div>
+    }
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h4 class="mb-0">Detalle de la consulta</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="text-muted">Asunto</label>
+                <h5>@Model.Asunto</h5>
+            </div>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted">Nombre del contacto</label>
+                    <p class="mb-0">@Model.NombreContacto</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Correo electrónico</label>
+                    <p class="mb-0">@Model.CorreoContacto</p>
+                </div>
+
+            </div>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted">Teléfono</label>
+                    <p class="mb-0">
+                        @(string.IsNullOrWhiteSpace(Model.TelefonoContacto)
+                            ? "No proporcionado"
+                            : Model.TelefonoContacto)
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Fecha de registro</label>
+                    <p class="mb-0">
+                        @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted">Tipo de registro</label>
+                <p class="mb-0">
+                    @(Model.Usuario == null
+                        ? "Visitante sin cuenta"
+                        : "Usuario registrado")
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted">Descripción</label>
+                <div class="border rounded p-3 bg-light">
+                    <p class="mb-0" style="white-space: pre-wrap;">@Model.Descripcion</p>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted">Estado actual</label>
+                <div>
+                    @if (Model.Estado == "Pendiente")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pendiente
+                        </span>
+                    }
+                    else if (Model.Estado == "Respondida")
+                    {
+                        <span class="badge bg-success">
+                            Respondida
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Model.Estado
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a asp-controller="Consultas"
+                   asp-action="Responder"
+                   asp-route-id="@Model.IdConsulta"
+                   class="btn btn-primary">
+                    Registrar respuesta
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Historial de respuestas</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.RespuestaConsultas.Any())
+            {
+                <div class="text-center py-4">
+                    <p class="text-muted mb-0">
+                        Esta consulta todavía no tiene respuestas registradas.
+                    </p>
+                </div>
+            }
+            else
+            {
+                @foreach (var respuesta in Model.RespuestaConsultas
+                    .OrderBy(r => r.FechaRespuesta))
+                {
+                    <div class="border rounded p-3 mb-3">
+
+                        <div class="d-flex justify-content-between flex-wrap mb-2">
+
+                            <strong>
+                                @(respuesta.Usuario.Nombres + " " +
+                                  respuesta.Usuario.Apellidos)
+                            </strong>
+
+                            <small class="text-muted">
+                                @respuesta.FechaRespuesta.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+
+                        </div>
+
+                        <p class="mb-0" style="white-space: pre-wrap;">
+                            @respuesta.Contenido
+                        </p>
+
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+</div>

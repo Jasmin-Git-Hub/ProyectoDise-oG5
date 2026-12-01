@@ -1,0 +1,136 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.SolicitudAcademica>
+
+@{
+    Layout = "_LayoutPublico";
+    ViewData["Title"] = "Mis solicitudes académicas";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">Mis solicitudes académicas</h2>
+
+            <p class="text-muted mb-0">
+                Consulta el estado de los trámites académicos que has registrado.
+            </p>
+        </div>
+
+        <a asp-controller="Solicitudes"
+           asp-action="Crear"
+           class="btn btn-primary">
+            Nueva solicitud
+        </a>
+
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["MensajeExito"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Historial de solicitudes</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <h5>Aún no tienes solicitudes registradas</h5>
+
+                    <p class="text-muted">
+                        Cuando registres un trámite académico,
+                        aparecerá en esta sección.
+                    </p>
+
+                    <a asp-controller="Solicitudes"
+                       asp-action="Crear"
+                       class="btn btn-primary">
+                        Registrar mi primera solicitud
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>N.º</th>
+                                <th>Tipo de solicitud</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var solicitud in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @solicitud.IdSolicitud
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @solicitud.TipoSolicitud
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @solicitud.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            @solicitud.Estado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a asp-controller="Solicitudes"
+                                           asp-action="Detalle"
+                                           asp-route-id="@solicitud.IdSolicitud"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

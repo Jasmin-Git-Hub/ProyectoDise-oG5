@@ -1,0 +1,109 @@
+﻿@model IEnumerable<ProyectoLuisRebazaNeira.Models.SolicitudAcademica>
+
+@{
+    Layout = "_LayoutSistema";
+    ViewData["Title"] = "Gestión de solicitudes académicas";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+
+        <h2 class="mb-1">Gestión de solicitudes académicas</h2>
+
+        <p class="text-muted mb-0">
+            Consulta y administra las solicitudes registradas por los estudiantes.
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Solicitudes registradas</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <h5>No hay solicitudes registradas</h5>
+
+                    <p class="text-muted mb-0">
+                        Cuando los estudiantes registren sus trámites,
+                        aparecerán en esta sección.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>N.º</th>
+                                <th>Estudiante</th>
+                                <th>Tipo de solicitud</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var solicitud in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @solicitud.IdSolicitud
+                                    </td>
+
+                                    <td>
+                                        @solicitud.Usuario.Nombres
+                                        @solicitud.Usuario.Apellidos
+                                    </td>
+
+                                    <td>
+                                        @solicitud.TipoSolicitud
+                                    </td>
+
+                                    <td>
+                                        @solicitud.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            @solicitud.Estado
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-controller="Solicitudes"
+                                           asp-action="Detalle"
+                                           asp-route-id="@solicitud.IdSolicitud"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

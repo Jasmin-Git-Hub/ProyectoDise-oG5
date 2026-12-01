@@ -1,0 +1,95 @@
+﻿@model ProyectoLuisRebazaNeira.ViewModels.RespuestaConsultaVM
+
+@{
+    Layout = "_LayoutSistema";
+    ViewData["Title"] = "Responder consulta";
+    var idConsulta = ViewContext.RouteData.Values["id"]?.ToString();
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <a asp-controller="Consultas"
+           asp-action="Detalle"
+           asp-route-id="@idConsulta"
+           class="btn btn-outline-secondary btn-sm">
+            Volver al detalle
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0">Responder consulta</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+                        <label class="text-muted">
+                            Asunto de la consulta
+                        </label>
+
+                        <h5>
+                            @ViewData["AsuntoConsulta"]
+                        </h5>
+                    </div>
+
+                    <form asp-controller="Consultas"
+                          asp-action="Responder"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@idConsulta" />
+
+                        <div class="mb-4">
+
+                            <label asp-for="Contenido"
+                                   class="form-label">
+                                Escribe tu respuesta
+                            </label>
+
+                            <textarea asp-for="Contenido"
+                                      class="form-control"
+                                      rows="7"
+                                      maxlength="1000"
+                                      placeholder="Escribe aquí la respuesta para el solicitante...">
+                            </textarea>
+
+                            <span asp-validation-for="Contenido"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-controller="Consultas"
+                               asp-action="Detalle"
+                               asp-route-id="@idConsulta"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Enviar respuesta
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
