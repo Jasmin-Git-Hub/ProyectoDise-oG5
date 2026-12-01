@@ -1,25 +1,36 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProyectoLuisRebazaNeira.Models
 {
     public class HistorialSolicitud
     {
-        [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int IdHistorial {  get; set; }
-        [Required]
-        public string EstadoAnterior {  get; set; }
-        [Required]
-        public string EstadoNuevo {  get; set; }
-        [Required, StringLength(20)]
-        public string Observaciones { get; set; }
-        [Required]
-        public DateOnly FechaCambio {  get; set; }
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int IdHistorial { get; set; }
 
-        public int IdSolicitud {  get; set; }
-        public SolicitudAcademica solicitudAcademica { get; set; }
-        public int IdUsuario {  get; set; }
-        public Usuario Usuario { get; set; }
+        [StringLength(30)]
+        public string? EstadoAnterior { get; set; }
+
+        [Required]
+        [StringLength(30)]
+        public string EstadoNuevo { get; set; } = string.Empty;
+
+        public DateTime FechaCambio { get; set; }
+
+        [StringLength(500)]
+        public string? Observacion { get; set; }
+
+    
+        public int IdSolicitud { get; set; }
+
+        [ForeignKey(nameof(IdSolicitud))]
+        public SolicitudAcademica SolicitudAcademica { get; set; } = null!;
+
+        public int IdUsuario { get; set; }
+
+        [ForeignKey(nameof(IdUsuario))]
+        public Usuario Usuario { get; set; } = null!;
     }
-
 }
